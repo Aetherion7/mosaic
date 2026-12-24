@@ -13,6 +13,8 @@ import { getFontStack } from '@/lib/fonts'
 //    CSS-Transitions und Keyframe-Animationen (inkl. ::before/::after,
 //    also auch den KI-Rahmen, Puls-Ringe und Spinner).
 export default function MotionProvider({ children }: { children: React.ReactNode }) {
+  const language = useSettings(s => s.language)
+  useEffect(() => { document.documentElement.lang = language === 'es' ? 'es-SV' : language }, [language])
   const animations  = useSettings(s => s.animations)
   const programFont = useSettings(s => s.programFont)
   const customFonts = useSettings(s => s.customFonts)

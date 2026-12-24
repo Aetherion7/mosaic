@@ -761,7 +761,7 @@ export default function MapWidget({ widget }: { widget: Widget }) {
                   ) : (
                     <>
                       <div style={{ fontSize: 11, color: 'var(--text1)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {r.label || <span style={{ color: 'var(--text3)', fontStyle: 'italic' }}>Route {ri + 1}</span>}
+                        {r.label || <span style={{ color: 'var(--text3)', fontStyle: 'italic' }}>{t('Route')} {ri + 1}</span>}
                       </div>
                       <div style={{ fontSize: 9, marginTop: 1, display: 'flex', gap: 6 }}>
                         <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{fmtDist(routeDist(r.points))}</span>

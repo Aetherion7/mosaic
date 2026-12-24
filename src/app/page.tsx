@@ -11,6 +11,7 @@ import {
 import { useShallow } from 'zustand/react/shallow'
 import { useBoardStore } from '@/store/boardStore'
 import { useSettings } from '@/store/settingsStore'
+import { localeFor } from '@/lib/i18n'
 import { getTheme } from '@/lib/themes'
 import { defaultWidget } from '@/lib/defaults'
 import { collectBlobRefs, pruneBlobs } from '@/lib/blobStore'
@@ -503,10 +504,11 @@ function FolderSection({
 // Board-Vorschau, daneben Name und Öffnen-Button, rechts Kennzahlen des Boards.
 function LastBoardBar({ board, animations, onOpen }: { board: Board; animations: boolean; onOpen: () => void }) {
   const t = useT()
+  const language = useSettings(s => s.language)
   const widgets = Object.values(board.widgets)
   const types = [...new Set(widgets.map(w => w.type))]
   const theme = getTheme(board.themeId)
-  const created = board.createdAt ? new Date(board.createdAt).toLocaleDateString() : '—'
+  const created = board.createdAt ? new Date(board.createdAt).toLocaleDateString(localeFor(language)) : '—'
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: t('Widgets'), value: widgets.length },
     { label: t('Theme'),   value: theme.name },
@@ -1012,11 +1014,12 @@ export default function HomePage() {
   }
 
   // ── Filter + Sortierung (gepinnte zuerst) ──────────────────────────────────
+  const language = useSettings(s => s.language)
   const q = query.trim().toLowerCase()
   const filtered = q ? boards.filter(b => b.name.toLowerCase().includes(q)) : boards
   const sortFns: Record<SortKey, (a: Board, b: Board) => number> = {
     edited:  (a, b) => b.lastEdited - a.lastEdited,
-    name:    (a, b) => a.name.localeCompare(b.name, 'de'),
+    name:    (a, b) => a.name.localeCompare(b.name, localeFor(language)),
     created: (a, b) => (b.createdAt ?? b.lastEdited) - (a.createdAt ?? a.lastEdited),
   }
   const sorted = [...filtered].sort((a, b) =>
@@ -1026,7 +1029,7 @@ export default function HomePage() {
   // Ordner-Gruppierung: Sektionen nur ohne aktive Suche anzeigen
   // Vereint explizit angelegte (auch leere) Ordner mit denen, die Boards bereits zugewiesen sind
   const derivedFolders = boards.map(b => b.folder).filter((f): f is string => !!f)
-  const folderNames = [...new Set([...persistedFolders, ...derivedFolders])].sort((a, b) => a.localeCompare(b, 'de'))
+  const folderNames = [...new Set([...persistedFolders, ...derivedFolders])].sort((a, b) => a.localeCompare(b, localeFor(language)))
   const showFolders = !q && folderNames.length > 0
   const ungrouped   = showFolders ? sorted.filter(b => !b.folder) : sorted
   const inFolder    = (f: string) => sorted.filter(b => b.folder === f)

@@ -565,7 +565,7 @@ function LivePreview({ cssVars, bg, style, hoverColorKey, onHoverColorKey }: {
           data-color-key="--text1"
           onMouseEnter={() => onHoverColorKey('--text1')}
           onMouseLeave={() => onHoverColorKey(null)}
-          style={{ fontSize: 11, fontWeight: 700, color: v('--text1', '#eee'), borderRadius: 4, ...refRing(hoverColorKey === '--text1') }}>My board</span>
+          style={{ fontSize: 11, fontWeight: 700, color: v('--text1', '#eee'), borderRadius: 4, ...refRing(hoverColorKey === '--text1') }}>{t('My board')}</span>
       </div>
 
       {/* Real interaction patterns, verbatim — not stand-ins. Each one is

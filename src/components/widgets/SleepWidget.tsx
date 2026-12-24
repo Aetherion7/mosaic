@@ -1,4 +1,5 @@
 'use client'
+import { localeFor, type Lang } from '@/lib/i18n'
 import { useState, useEffect, useRef } from 'react'
 import { useBoardStore } from '@/store/boardStore'
 import { useUIStore } from '@/store/uiStore'
@@ -11,8 +12,8 @@ import type { Widget, SleepData, SleepEntry } from '@/types'
 const GOAL_MIN = 4, GOAL_MAX = 12, GOAL_STEP = 0.5
 const WEEK_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
-function fmtH(h: number, lang: 'en' | 'de'): string {
-  return h.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: 1 }) + ' h'
+function fmtH(h: number, lang: Lang): string {
+  return h.toLocaleString(localeFor(lang), { maximumFractionDigits: 1 }) + ' h'
 }
 
 // Hours + minutes breakdown ("8 h 35 min") for the passive duration readout —

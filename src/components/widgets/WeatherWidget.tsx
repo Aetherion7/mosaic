@@ -1,4 +1,5 @@
 'use client'
+import { localeFor } from '@/lib/i18n'
 import { useEffect, useState } from 'react'
 import { useBoardStore } from '@/store/boardStore'
 import { useUIStore } from '@/store/uiStore'
@@ -490,7 +491,7 @@ export default function WeatherWidget({ widget }: { widget: Widget }) {
             background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.35)',
             borderRadius: 20, padding: '2px 9px', lineHeight: 1.4,
           }}>
-            {t('Offline — last updated at')} {new Date(w.fetchedAt).toLocaleTimeString(lang === 'de' ? 'de-DE' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
+            {t('Offline — last updated at')} {new Date(w.fetchedAt).toLocaleTimeString(localeFor(lang), { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
       )}

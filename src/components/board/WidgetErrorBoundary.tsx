@@ -1,10 +1,11 @@
 'use client'
 import { Component, type ReactNode } from 'react'
+import { useT } from '@/hooks/useT'
 
-interface Props { children: ReactNode }
+interface Props { children: ReactNode; t: (text: string) => string }
 interface State { crashed: boolean }
 
-export default class WidgetErrorBoundary extends Component<Props, State> {
+class Boundary extends Component<Props, State> {
   state: State = { crashed: false }
 
   static getDerivedStateFromError(): State {
@@ -24,7 +25,7 @@ export default class WidgetErrorBoundary extends Component<Props, State> {
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
         <span style={{ fontSize: 11, color: 'var(--text3)', maxWidth: 160, lineHeight: 1.5 }}>
-          Widget konnte nicht geladen werden
+          {this.props.t('Widget could not be loaded')}
         </span>
         <button
           onClick={() => this.setState({ crashed: false })}
@@ -34,9 +35,14 @@ export default class WidgetErrorBoundary extends Component<Props, State> {
             color: 'var(--text2)', cursor: 'pointer',
           }}
         >
-          Neu laden
+          {this.props.t('Reload')}
         </button>
       </div>
     )
   }
+}
+
+export default function WidgetErrorBoundary({ children }: { children: ReactNode }) {
+  const t = useT()
+  return <Boundary t={t}>{children}</Boundary>
 }

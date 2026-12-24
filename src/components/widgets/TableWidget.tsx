@@ -1,4 +1,5 @@
 'use client'
+import { localeFor } from '@/lib/i18n'
 
 import { useRef, useState, useMemo, useEffect, useLayoutEffect } from 'react'
 import { ColorSwatch } from '@/components/ui/ColorSwatch'
@@ -86,7 +87,7 @@ function calcExpr(raw: string, cells: CellMap, lang: string, vis: Set<string>): 
       return String(v)
     }
   )
-  const locale = lang === 'de' ? 'de-DE' : 'en-US'
+  const locale = localeFor(lang)
   // Sicherer Tokenizer/Parser statt new Function() — s. src/lib/safeFormula.ts.
   // Cell-Referenzen sind oben bereits zu Literalen aufgelöst; hier steht nur
   // noch eine reine Ausdrucks-Zeichenkette, die NIE als JS ausgeführt wird.
@@ -106,7 +107,7 @@ function fmtVal(raw: number | string, cell: SCell, lang: string): string {
   const dec = cell.dec
   if (fmt === 'num')  return raw.toFixed(dec ?? 2)
   if (fmt === 'int')  return Math.round(raw).toString()
-  if (fmt === 'cur')  return new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-US', { style: 'currency', currency: 'EUR', minimumFractionDigits: dec ?? 2, maximumFractionDigits: dec ?? 2 }).format(raw)
+  if (fmt === 'cur')  return new Intl.NumberFormat(localeFor(lang), { style: 'currency', currency: 'EUR', minimumFractionDigits: dec ?? 2, maximumFractionDigits: dec ?? 2 }).format(raw)
   if (fmt === 'pct')  return (raw * 100).toFixed(dec ?? 1) + '%'
   if (fmt === 'text') return String(raw)
   if (Number.isInteger(raw)) return String(raw)
