@@ -147,7 +147,7 @@ export default function HtmlWidget({ widget }: { widget: Widget }) {
             <iframe
               key={reloadTick}
               src={blobUrl}
-              title="HTML widget"
+              title={t('HTML widget')}
               style={{
                 position: 'absolute', top: 0, left: 0,
                 width: `${scale * 100}%`, height: `${scale * 100}%`,

@@ -1,6 +1,7 @@
 'use client'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { Lang } from '@/lib/i18n'
 import type { BoardBg, WidgetStyle, WidgetType } from '@/types'
 
 // Eigenes Theme des Nutzers — wie ThemePreset, aber mit freier ID.
@@ -88,7 +89,7 @@ export interface AppSettings {
   hasSeenTutorial:        boolean
   hasSeenHomeTutorial:    boolean
   lastExportAt:           number | null
-  language:               'de' | 'en'
+  language:               Lang
   // ── Desktop (Electron) — s. electron/main.js, ohne Wirkung im Browser ──
   launchAtLogin:           boolean
   keepRunningInBackground: boolean

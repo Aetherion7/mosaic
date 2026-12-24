@@ -6,9 +6,28 @@
 // Neue Texte: t('English text') im Code verwenden und hier den passenden
 // deutschen Eintrag ergänzen (siehe KONZEPT.md § 14).
 
-export type Lang = 'en' | 'de'
+import { es } from './i18n-es'
+
+export type Lang = 'en' | 'de' | 'es'
+
+export function localeFor(lang: string): string {
+  return lang === 'es' ? 'es-SV' : lang === 'de' ? 'de-DE' : 'en-US'
+}
 
 export const de: Record<string, string> = {
+  "Boards": "Boards",
+  "board": "Board",
+  "boards": "Boards",
+  "Enter ↵": "Eingabe ↵",
+  "Checking…": "Wird geprüft…",
+  "Apply text color": "Textfarbe anwenden",
+  "Choose text color": "Textfarbe wählen",
+  "Widget could not be loaded": "Widget konnte nicht geladen werden",
+  
+  "HTML widget": "HTML-Widget",
+  "Route": "Route",
+  "My board": "Mein Board",
+  'Spanish': 'Spanisch',
   // ── Erscheinungsbild-Panel ──
   'Light or dark look for the board overview page — independent of each board\'s own theme.':
     'Helles oder dunkles Erscheinungsbild für die Board-Übersicht — unabhängig vom Theme der einzelnen Boards.',
@@ -1246,5 +1265,5 @@ export const de: Record<string, string> = {
 
 export function translate(lang: Lang, text: string): string {
   if (lang === 'en') return text
-  return de[text] ?? text
+  return (lang === 'es' ? es[text] : de[text]) ?? text
 }

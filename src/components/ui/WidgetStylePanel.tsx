@@ -268,12 +268,13 @@ export default function WidgetStylePanel() {
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
 function PanelHeader({ title, onClose }: { title: string; onClose: () => void }) {
+  const t = useT()
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 2px 4px 6px' }}>
       <span style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--text1)' }}>
         {title}
       </span>
-      <button onClick={onClose} aria-label="Close" style={{
+      <button onClick={onClose} aria-label={t('Close')} style={{
         width: 24, height: 24, borderRadius: 999, border: '1px solid var(--border)',
         background: 'var(--surface2)', color: 'var(--text2)', cursor: 'pointer',
         display: 'flex', alignItems: 'center', justifyContent: 'center',

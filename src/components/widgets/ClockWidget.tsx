@@ -1,4 +1,5 @@
 'use client'
+import { localeFor } from '@/lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useBoardStore } from '@/store/boardStore'
 import { useUIStore } from '@/store/uiStore'
@@ -156,7 +157,7 @@ function MinimalClock({ h, m, s, showSeconds }: ClockProps) {
           {h < 12 ? 'AM' : 'PM'}
         </span>
         <span style={{ fontSize: 10, color: 'var(--text3)', letterSpacing: '0.05em' }}>
-          {new Date().toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', { weekday: 'short', day: 'numeric', month: 'short' })}
+          {new Date().toLocaleDateString(localeFor(lang), { weekday: 'short', day: 'numeric', month: 'short' })}
         </span>
       </div>
     </div>

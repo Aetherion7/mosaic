@@ -12,6 +12,7 @@ import { APP_VERSION } from '@/lib/version'
 const LANGUAGES: { id: Lang; label: string; native: string }[] = [
   { id: 'en', label: 'English', native: 'English' },
   { id: 'de', label: 'German',  native: 'Deutsch'  },
+  { id: 'es', label: 'Spanish', native: 'Español' },
 ]
 
 type ThemeMode = 'dark' | 'light' | 'system'
